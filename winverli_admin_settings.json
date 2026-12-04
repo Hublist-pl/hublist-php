@@ -1,0 +1,1627 @@
+{
+    "adv_conn_accept_ip": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": true
+    },
+    "adv_conn_accept_num": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": false
+    },
+    "adv_conn_accept_try": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": false
+    },
+    "adv_conn_choose_timeout": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": true
+    },
+    "adv_enable_profiler": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "adv_http_threads": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": false
+    },
+    "adv_max_message_size": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": false
+    },
+    "adv_max_outbuf_size": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": false
+    },
+    "adv_max_outfill_size": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": false
+    },
+    "adv_max_unblock_size": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": false
+    },
+    "adv_max_upload_kbps": {
+        "type": "double",
+        "group": "advanced",
+        "editable": true
+    },
+    "adv_min_frequency": {
+        "type": "double",
+        "group": "advanced",
+        "editable": true
+    },
+    "adv_no_conn_delay": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": true
+    },
+    "adv_no_read_delay": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": true
+    },
+    "adv_no_read_try": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": true
+    },
+    "adv_step_delay": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": true
+    },
+    "adv_timer_conn_period": {
+        "type": "int",
+        "group": "advanced",
+        "editable": true
+    },
+    "adv_timer_serv_period": {
+        "type": "int",
+        "group": "advanced",
+        "editable": true
+    },
+    "adv_worker_threads": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": false
+    },
+    "allow_same_user": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "always_ask_password": {
+        "type": "bool",
+        "group": "permissions",
+        "editable": true
+    },
+    "autoreg_class": {
+        "type": "int",
+        "group": "permissions",
+        "editable": true
+    },
+    "autounreg_class": {
+        "type": "int",
+        "group": "permissions",
+        "editable": true
+    },
+    "ban_bypass_class": {
+        "type": "int",
+        "group": "permissions",
+        "editable": true
+    },
+    "ban_extra_message": {
+        "type": "text",
+        "group": "identity",
+        "editable": true
+    },
+    "bc_reply": {
+        "type": "text",
+        "group": "identity",
+        "editable": true
+    },
+    "botinfo_report": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "cc_zone1": {
+        "type": "text",
+        "group": "zones",
+        "editable": true
+    },
+    "cc_zone2": {
+        "type": "text",
+        "group": "zones",
+        "editable": true
+    },
+    "cc_zone3": {
+        "type": "text",
+        "group": "zones",
+        "editable": true
+    },
+    "chat_default_on": {
+        "type": "bool",
+        "group": "communication",
+        "editable": true
+    },
+    "chatonly_bypass_class": {
+        "type": "int",
+        "group": "permissions",
+        "editable": true
+    },
+    "classdif_download": {
+        "type": "uint",
+        "group": "permissions",
+        "editable": true
+    },
+    "classdif_kick": {
+        "type": "uint",
+        "group": "permissions",
+        "editable": true
+    },
+    "classdif_mcto": {
+        "type": "uint",
+        "group": "permissions",
+        "editable": true
+    },
+    "classdif_pm": {
+        "type": "uint",
+        "group": "permissions",
+        "editable": true
+    },
+    "classdif_reg": {
+        "type": "uint",
+        "group": "permissions",
+        "editable": true
+    },
+    "classdif_rights": {
+        "type": "uint",
+        "group": "permissions",
+        "editable": true
+    },
+    "clean_gags_cleanbans": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "clone_det_tban_time": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "clone_detect_count": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "clone_detect_report": {
+        "type": "bool",
+        "group": "protection",
+        "editable": true
+    },
+    "clone_ip_tban_time": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "cmd_start_op": {
+        "type": "text",
+        "group": "communication",
+        "editable": true
+    },
+    "cmd_start_user": {
+        "type": "text",
+        "group": "communication",
+        "editable": true
+    },
+    "default_password_encryption": {
+        "type": "uint",
+        "group": "permissions",
+        "editable": true
+    },
+    "delayed_chat": {
+        "type": "bool",
+        "group": "communication",
+        "editable": true
+    },
+    "delayed_myinfo": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "delayed_ping": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": true
+    },
+    "delayed_search": {
+        "type": "bool",
+        "group": "communication",
+        "editable": true
+    },
+    "desc_insert_mode": {
+        "type": "bool",
+        "group": "clients",
+        "editable": true
+    },
+    "desc_insert_vars": {
+        "type": "text",
+        "group": "clients",
+        "editable": true
+    },
+    "dest_drop_chat": {
+        "type": "bool",
+        "group": "communication",
+        "editable": true
+    },
+    "dest_regme_chat": {
+        "type": "bool",
+        "group": "permissions",
+        "editable": true
+    },
+    "dest_report_chat": {
+        "type": "bool",
+        "group": "communication",
+        "editable": true
+    },
+    "detect_ctmtohub": {
+        "type": "bool",
+        "group": "protection",
+        "editable": true
+    },
+    "disable_avatar": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "disable_ccpm": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "disable_extjson": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "disable_fdcx": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "disable_me_cmd": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "disable_regme_cmd": {
+        "type": "bool",
+        "group": "permissions",
+        "editable": true
+    },
+    "disable_report_cmd": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "disable_usr_cmds": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "disable_zlib": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "dns_lookup": {
+        "type": "int",
+        "group": "advanced",
+        "editable": false
+    },
+    "drop_invalid_key": {
+        "type": "bool",
+        "group": "protection",
+        "editable": true
+    },
+    "extended_welcome_message": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "extra_listen_ports": {
+        "type": "text",
+        "group": "hosting",
+        "editable": false
+    },
+    "fdcx_address": {
+        "type": "text",
+        "group": "advanced",
+        "editable": true
+    },
+    "fdcx_mention": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": true
+    },
+    "filter_lan_requests": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "hide_all_kicks": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "hide_msg_badctm": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "hide_msg_badtlsctm": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "host_header": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": true
+    },
+    "hub_category": {
+        "type": "text",
+        "group": "identity",
+        "editable": true
+    },
+    "hub_desc": {
+        "type": "text",
+        "group": "identity",
+        "editable": true
+    },
+    "hub_encoding": {
+        "type": "text",
+        "group": "identity",
+        "editable": false
+    },
+    "hub_failover_hosts": {
+        "type": "text",
+        "group": "identity",
+        "editable": false
+    },
+    "hub_host": {
+        "type": "text",
+        "group": "identity",
+        "editable": false
+    },
+    "hub_icon_url": {
+        "type": "text",
+        "group": "identity",
+        "editable": true
+    },
+    "hub_logo_url": {
+        "type": "text",
+        "group": "identity",
+        "editable": true
+    },
+    "hub_name": {
+        "type": "text",
+        "group": "identity",
+        "editable": true
+    },
+    "hub_owner": {
+        "type": "text",
+        "group": "identity",
+        "editable": true
+    },
+    "hub_security": {
+        "type": "text",
+        "group": "identity",
+        "editable": true
+    },
+    "hub_security_desc": {
+        "type": "text",
+        "group": "identity",
+        "editable": true
+    },
+    "hub_topic": {
+        "type": "text",
+        "group": "identity",
+        "editable": true
+    },
+    "hub_version": {
+        "type": "text",
+        "group": "identity",
+        "editable": false
+    },
+    "hub_version_special": {
+        "type": "text",
+        "group": "identity",
+        "editable": true
+    },
+    "hubfull_message": {
+        "type": "text",
+        "group": "advanced",
+        "editable": true
+    },
+    "hublist_host": {
+        "type": "text",
+        "group": "advanced",
+        "editable": false
+    },
+    "hublist_port": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": false
+    },
+    "hublist_send_listhost": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "hublist_send_minshare": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "int_chat_ms": {
+        "type": "uint",
+        "group": "communication",
+        "editable": true
+    },
+    "int_flood_all_chat_limit": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_all_chat_period": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_all_mcto_limit": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_all_mcto_period": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_all_rctm_limit": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_all_rctm_period": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_all_search_limit": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_all_search_period": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_all_to_limit": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_all_to_period": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_chat_limit": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_chat_period": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_ctm_limit": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_ctm_period": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_extjson_limit": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_extjson_period": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_getinfo_limit": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_getinfo_period": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_in_limit": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_in_period": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_mcto_limit": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_mcto_period": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_myinfo_limit": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_myinfo_period": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_nicklist_limit": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_nicklist_period": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_ping_limit": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_ping_period": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_rctm_limit": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_rctm_period": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_search_limit": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_search_period": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_sr_limit": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_sr_period": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_to_limit": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_to_period": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_unknown_limit": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_flood_unknown_period": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "int_login": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": true
+    },
+    "int_myinfo": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": true
+    },
+    "int_nicklist": {
+        "type": "uint",
+        "group": "communication",
+        "editable": true
+    },
+    "int_search": {
+        "type": "uint",
+        "group": "communication",
+        "editable": true
+    },
+    "int_search_op": {
+        "type": "uint",
+        "group": "communication",
+        "editable": true
+    },
+    "int_search_pas": {
+        "type": "uint",
+        "group": "communication",
+        "editable": true
+    },
+    "int_search_reg": {
+        "type": "uint",
+        "group": "communication",
+        "editable": true
+    },
+    "int_search_reg_pas": {
+        "type": "uint",
+        "group": "communication",
+        "editable": true
+    },
+    "int_search_vip": {
+        "type": "uint",
+        "group": "communication",
+        "editable": true
+    },
+    "ip_zone4_max": {
+        "type": "text",
+        "group": "zones",
+        "editable": true
+    },
+    "ip_zone4_min": {
+        "type": "text",
+        "group": "zones",
+        "editable": true
+    },
+    "ip_zone5_max": {
+        "type": "text",
+        "group": "zones",
+        "editable": true
+    },
+    "ip_zone5_min": {
+        "type": "text",
+        "group": "zones",
+        "editable": true
+    },
+    "ip_zone6_max": {
+        "type": "text",
+        "group": "zones",
+        "editable": true
+    },
+    "ip_zone6_min": {
+        "type": "text",
+        "group": "zones",
+        "editable": true
+    },
+    "listen_ip": {
+        "type": "text",
+        "group": "hosting",
+        "editable": false
+    },
+    "listen_ip6": {
+        "type": "text",
+        "group": "hosting",
+        "editable": false
+    },
+    "listen_port": {
+        "type": "uint",
+        "group": "hosting",
+        "editable": false
+    },
+    "log_level": {
+        "type": "int",
+        "group": "advanced",
+        "editable": true
+    },
+    "mainchat_class": {
+        "type": "int",
+        "group": "permissions",
+        "editable": true
+    },
+    "max_chat_lines": {
+        "type": "uint",
+        "group": "communication",
+        "editable": true
+    },
+    "max_chat_msg": {
+        "type": "uint",
+        "group": "communication",
+        "editable": true
+    },
+    "max_class_check_clone": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "max_class_int_login": {
+        "type": "int",
+        "group": "permissions",
+        "editable": true
+    },
+    "max_class_proto_flood": {
+        "type": "int",
+        "group": "protection",
+        "editable": true
+    },
+    "max_class_same_user": {
+        "type": "int",
+        "group": "permissions",
+        "editable": true
+    },
+    "max_class_self_repass": {
+        "type": "uint",
+        "group": "permissions",
+        "editable": true
+    },
+    "max_extra_pings": {
+        "type": "uint",
+        "group": "limits",
+        "editable": true
+    },
+    "max_extra_regs": {
+        "type": "uint",
+        "group": "limits",
+        "editable": true
+    },
+    "max_extra_vips": {
+        "type": "uint",
+        "group": "limits",
+        "editable": true
+    },
+    "max_flood_counter_mcto": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "max_flood_counter_pm": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "max_len_extjson": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": true
+    },
+    "max_len_in": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": true
+    },
+    "max_len_lock": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": true
+    },
+    "max_len_myhuburl": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": true
+    },
+    "max_len_myinfo": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": true
+    },
+    "max_len_mynick": {
+        "type": "uint",
+        "group": "communication",
+        "editable": true
+    },
+    "max_len_search": {
+        "type": "uint",
+        "group": "communication",
+        "editable": true
+    },
+    "max_len_supports": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": true
+    },
+    "max_len_version": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": true
+    },
+    "max_mcto_msg": {
+        "type": "uint",
+        "group": "communication",
+        "editable": true
+    },
+    "max_nick": {
+        "type": "uint",
+        "group": "communication",
+        "editable": true
+    },
+    "max_passive_sr": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": true
+    },
+    "max_pm_msg": {
+        "type": "uint",
+        "group": "communication",
+        "editable": true
+    },
+    "max_share": {
+        "type": "uint",
+        "group": "limits",
+        "editable": true
+    },
+    "max_share_ops": {
+        "type": "uint",
+        "group": "limits",
+        "editable": true
+    },
+    "max_share_reg": {
+        "type": "uint",
+        "group": "limits",
+        "editable": true
+    },
+    "max_share_vip": {
+        "type": "uint",
+        "group": "limits",
+        "editable": true
+    },
+    "max_users": {
+        "type": "uint",
+        "group": "limits",
+        "editable": true
+    },
+    "max_users0": {
+        "type": "uint",
+        "group": "limits",
+        "editable": true
+    },
+    "max_users1": {
+        "type": "uint",
+        "group": "limits",
+        "editable": true
+    },
+    "max_users2": {
+        "type": "uint",
+        "group": "limits",
+        "editable": true
+    },
+    "max_users3": {
+        "type": "uint",
+        "group": "limits",
+        "editable": true
+    },
+    "max_users4": {
+        "type": "uint",
+        "group": "limits",
+        "editable": true
+    },
+    "max_users5": {
+        "type": "uint",
+        "group": "limits",
+        "editable": true
+    },
+    "max_users6": {
+        "type": "uint",
+        "group": "limits",
+        "editable": true
+    },
+    "max_users_from_ip": {
+        "type": "uint",
+        "group": "limits",
+        "editable": true
+    },
+    "max_users_passive": {
+        "type": "int",
+        "group": "limits",
+        "editable": true
+    },
+    "min_class_bc": {
+        "type": "int",
+        "group": "permissions",
+        "editable": true
+    },
+    "min_class_bc_guests": {
+        "type": "int",
+        "group": "permissions",
+        "editable": true
+    },
+    "min_class_bc_regs": {
+        "type": "int",
+        "group": "permissions",
+        "editable": true
+    },
+    "min_class_bc_vips": {
+        "type": "int",
+        "group": "permissions",
+        "editable": true
+    },
+    "min_class_lstredir": {
+        "type": "int",
+        "group": "permissions",
+        "editable": true
+    },
+    "min_class_redir": {
+        "type": "int",
+        "group": "permissions",
+        "editable": true
+    },
+    "min_class_register": {
+        "type": "int",
+        "group": "permissions",
+        "editable": true
+    },
+    "min_class_use_hub": {
+        "type": "int",
+        "group": "limits",
+        "editable": true
+    },
+    "min_class_use_hub_passive": {
+        "type": "int",
+        "group": "limits",
+        "editable": true
+    },
+    "min_nick": {
+        "type": "uint",
+        "group": "communication",
+        "editable": true
+    },
+    "min_search_chars": {
+        "type": "uint",
+        "group": "communication",
+        "editable": true
+    },
+    "min_share": {
+        "type": "uint",
+        "group": "limits",
+        "editable": true
+    },
+    "min_share_factor_passive": {
+        "type": "double",
+        "group": "limits",
+        "editable": true
+    },
+    "min_share_ops": {
+        "type": "uint",
+        "group": "limits",
+        "editable": true
+    },
+    "min_share_reg": {
+        "type": "uint",
+        "group": "limits",
+        "editable": true
+    },
+    "min_share_use_hub": {
+        "type": "uint",
+        "group": "limits",
+        "editable": true
+    },
+    "min_share_use_hub_reg": {
+        "type": "uint",
+        "group": "limits",
+        "editable": true
+    },
+    "min_share_use_hub_vip": {
+        "type": "uint",
+        "group": "limits",
+        "editable": true
+    },
+    "min_share_vip": {
+        "type": "uint",
+        "group": "limits",
+        "editable": true
+    },
+    "mmdb_cache": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "mmdb_cache_mins": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": true
+    },
+    "mmdb_conv_depth": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": true
+    },
+    "mmdb_names_lang": {
+        "type": "text",
+        "group": "advanced",
+        "editable": true
+    },
+    "msg_replace_ban": {
+        "type": "text",
+        "group": "identity",
+        "editable": true
+    },
+    "msg_welcome_admin": {
+        "type": "text",
+        "group": "identity",
+        "editable": true
+    },
+    "msg_welcome_cheef": {
+        "type": "text",
+        "group": "identity",
+        "editable": true
+    },
+    "msg_welcome_guest": {
+        "type": "text",
+        "group": "identity",
+        "editable": true
+    },
+    "msg_welcome_master": {
+        "type": "text",
+        "group": "identity",
+        "editable": true
+    },
+    "msg_welcome_op": {
+        "type": "text",
+        "group": "identity",
+        "editable": true
+    },
+    "msg_welcome_reg": {
+        "type": "text",
+        "group": "identity",
+        "editable": true
+    },
+    "msg_welcome_vip": {
+        "type": "text",
+        "group": "identity",
+        "editable": true
+    },
+    "myinfo_tls_filter": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "nick_chars": {
+        "type": "text",
+        "group": "communication",
+        "editable": true
+    },
+    "nick_prefix": {
+        "type": "text",
+        "group": "communication",
+        "editable": true
+    },
+    "nick_prefix_autoreg": {
+        "type": "text",
+        "group": "permissions",
+        "editable": true
+    },
+    "nick_prefix_cc": {
+        "type": "bool",
+        "group": "communication",
+        "editable": true
+    },
+    "nick_prefix_nocase": {
+        "type": "bool",
+        "group": "communication",
+        "editable": true
+    },
+    "not_tls_redirect": {
+        "type": "text",
+        "group": "advanced",
+        "editable": true
+    },
+    "notify_gag_chats": {
+        "type": "bool",
+        "group": "communication",
+        "editable": true
+    },
+    "notify_kicks_to_all": {
+        "type": "int",
+        "group": "advanced",
+        "editable": true
+    },
+    "nullchars_report": {
+        "type": "bool",
+        "group": "protection",
+        "editable": true
+    },
+    "opchat_class": {
+        "type": "int",
+        "group": "identity",
+        "editable": true
+    },
+    "opchat_desc": {
+        "type": "text",
+        "group": "identity",
+        "editable": true
+    },
+    "opchat_name": {
+        "type": "text",
+        "group": "identity",
+        "editable": true
+    },
+    "oplist_class": {
+        "type": "int",
+        "group": "permissions",
+        "editable": true
+    },
+    "password_min_len": {
+        "type": "uint",
+        "group": "permissions",
+        "editable": true
+    },
+    "plugin_mod_class": {
+        "type": "int",
+        "group": "permissions",
+        "editable": false
+    },
+    "private_class": {
+        "type": "int",
+        "group": "permissions",
+        "editable": true
+    },
+    "proto_flood_chat_action": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "proto_flood_ctm_action": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "proto_flood_extjson_action": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "proto_flood_getinfo_action": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "proto_flood_in_action": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "proto_flood_mcto_action": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "proto_flood_myinfo_action": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "proto_flood_nicklist_action": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "proto_flood_ping_action": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "proto_flood_rctm_action": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "proto_flood_report": {
+        "type": "bool",
+        "group": "protection",
+        "editable": true
+    },
+    "proto_flood_report_locked": {
+        "type": "bool",
+        "group": "protection",
+        "editable": true
+    },
+    "proto_flood_report_time": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "proto_flood_search_action": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "proto_flood_sr_action": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "proto_flood_tban_time": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "proto_flood_to_action": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "proto_flood_unknown_action": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "pwd_tmpban": {
+        "type": "uint",
+        "group": "permissions",
+        "editable": true
+    },
+    "report_dns_lookup": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": false
+    },
+    "report_pass_reset": {
+        "type": "bool",
+        "group": "permissions",
+        "editable": true
+    },
+    "report_user_country": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "same_flood_ban_time": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "search_number": {
+        "type": "uint",
+        "group": "communication",
+        "editable": true
+    },
+    "send_crash_report": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": false
+    },
+    "send_pass_request": {
+        "type": "bool",
+        "group": "permissions",
+        "editable": true
+    },
+    "send_user_info": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "send_user_ip": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "show_desc_len": {
+        "type": "int",
+        "group": "clients",
+        "editable": true
+    },
+    "show_email": {
+        "type": "bool",
+        "group": "clients",
+        "editable": true
+    },
+    "show_speed": {
+        "type": "bool",
+        "group": "clients",
+        "editable": true
+    },
+    "show_tags": {
+        "type": "bool",
+        "group": "clients",
+        "editable": true
+    },
+    "tag_allow_none": {
+        "type": "bool",
+        "group": "clients",
+        "editable": true
+    },
+    "tag_allow_passive": {
+        "type": "bool",
+        "group": "clients",
+        "editable": true
+    },
+    "tag_allow_sock5": {
+        "type": "bool",
+        "group": "clients",
+        "editable": true
+    },
+    "tag_allow_unknown": {
+        "type": "bool",
+        "group": "clients",
+        "editable": true
+    },
+    "tag_max_hs_ratio": {
+        "type": "double",
+        "group": "clients",
+        "editable": true
+    },
+    "tag_max_hubs": {
+        "type": "int",
+        "group": "clients",
+        "editable": true
+    },
+    "tag_max_version": {
+        "type": "double",
+        "group": "clients",
+        "editable": true
+    },
+    "tag_min_class_ignore": {
+        "type": "int",
+        "group": "clients",
+        "editable": true
+    },
+    "tag_min_hs_ratio": {
+        "type": "double",
+        "group": "clients",
+        "editable": true
+    },
+    "tag_min_hubs": {
+        "type": "int",
+        "group": "clients",
+        "editable": true
+    },
+    "tag_min_hubs_op": {
+        "type": "int",
+        "group": "clients",
+        "editable": true
+    },
+    "tag_min_hubs_reg": {
+        "type": "int",
+        "group": "clients",
+        "editable": true
+    },
+    "tag_min_hubs_usr": {
+        "type": "int",
+        "group": "clients",
+        "editable": true
+    },
+    "tag_min_version": {
+        "type": "double",
+        "group": "clients",
+        "editable": true
+    },
+    "tag_sum_hubs": {
+        "type": "uint",
+        "group": "clients",
+        "editable": true
+    },
+    "tban_kick": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "tban_max": {
+        "type": "uint",
+        "group": "protection",
+        "editable": true
+    },
+    "timeout_key": {
+        "type": "double",
+        "group": "advanced",
+        "editable": true
+    },
+    "timeout_login": {
+        "type": "double",
+        "group": "advanced",
+        "editable": true
+    },
+    "timeout_myinfo": {
+        "type": "double",
+        "group": "advanced",
+        "editable": true
+    },
+    "timeout_nick": {
+        "type": "double",
+        "group": "advanced",
+        "editable": true
+    },
+    "timeout_setpass": {
+        "type": "double",
+        "group": "advanced",
+        "editable": true
+    },
+    "timer_hublist_period": {
+        "type": "int",
+        "group": "advanced",
+        "editable": true
+    },
+    "timer_reloadcfg_period": {
+        "type": "int",
+        "group": "advanced",
+        "editable": true
+    },
+    "tls_cert_file": {
+        "type": "text",
+        "group": "hosting",
+        "editable": false
+    },
+    "tls_cert_host": {
+        "type": "text",
+        "group": "hosting",
+        "editable": false
+    },
+    "tls_cert_mail": {
+        "type": "text",
+        "group": "hosting",
+        "editable": false
+    },
+    "tls_cert_org": {
+        "type": "text",
+        "group": "hosting",
+        "editable": false
+    },
+    "tls_detect_wait": {
+        "type": "uint",
+        "group": "hosting",
+        "editable": false
+    },
+    "tls_enable": {
+        "type": "bool",
+        "group": "hosting",
+        "editable": false
+    },
+    "tls_err_log": {
+        "type": "bool",
+        "group": "hosting",
+        "editable": false
+    },
+    "tls_force_myip": {
+        "type": "bool",
+        "group": "hosting",
+        "editable": false
+    },
+    "tls_key_file": {
+        "type": "text",
+        "group": "hosting",
+        "editable": false
+    },
+    "tls_listen_ip": {
+        "type": "text",
+        "group": "hosting",
+        "editable": false
+    },
+    "tls_min_ver": {
+        "type": "uint",
+        "group": "hosting",
+        "editable": false
+    },
+    "tls_only_mode": {
+        "type": "bool",
+        "group": "hosting",
+        "editable": false
+    },
+    "topic_mod_class": {
+        "type": "int",
+        "group": "permissions",
+        "editable": true
+    },
+    "unknown_cmd_chat": {
+        "type": "bool",
+        "group": "communication",
+        "editable": true
+    },
+    "update_check_git": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": false
+    },
+    "update_check_period": {
+        "type": "int",
+        "group": "advanced",
+        "editable": false
+    },
+    "use_banlist_cache": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "use_hub_msg_time": {
+        "type": "uint",
+        "group": "limits",
+        "editable": true
+    },
+    "use_penlist_cache": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "use_reglist_cache": {
+        "type": "bool",
+        "group": "advanced",
+        "editable": true
+    },
+    "use_search_filter": {
+        "type": "bool",
+        "group": "communication",
+        "editable": true
+    },
+    "user_ip_class": {
+        "type": "int",
+        "group": "permissions",
+        "editable": true
+    },
+    "wrongauthip_report": {
+        "type": "int",
+        "group": "advanced",
+        "editable": true
+    },
+    "wrongip_message": {
+        "type": "bool",
+        "group": "identity",
+        "editable": true
+    },
+    "wrongpass_message": {
+        "type": "text",
+        "group": "identity",
+        "editable": true
+    },
+    "wrongpassword_report": {
+        "type": "bool",
+        "group": "permissions",
+        "editable": true
+    },
+    "zlib_compress_level": {
+        "type": "int",
+        "group": "advanced",
+        "editable": true
+    },
+    "zlib_min_len": {
+        "type": "uint",
+        "group": "advanced",
+        "editable": true
+    }
+}

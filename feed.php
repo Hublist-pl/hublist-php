@@ -12,10 +12,40 @@ if (!in_array($format, ['xml', 'bz2'], true)) {
 
 security_headers();
 try {
-    $hubs = db()->query(
-        "SELECT name,protocol,host,port,description,online_users,shared_bytes,country,pinger_status
-         FROM hubs WHERE status='approved' ORDER BY name ASC"
+    $pdo = db();
+    $hubs = $pdo->query(
+        "SELECT h.id,h.name,h.protocol,h.host,h.port,h.description,h.hub_server_description,
+                h.hub_owner,h.website,h.hub_min_share,h.hub_min_slots,h.hub_max_hubs,h.hub_max_users,
+                h.online_users,h.shared_bytes,h.country,h.pinger_status,
+                (SELECT ROUND(100 * AVG(p.is_online), 2) FROM ping_history p
+                 WHERE p.hub_id=h.id AND p.checked_at >= UTC_TIMESTAMP() - INTERVAL 30 DAY) AS reliability,
+                (SELECT ROUND(AVG(r.rating), 1) FROM hub_reviews r WHERE r.hub_id=h.id) AS rating
+         FROM hubs h WHERE h.status='approved' ORDER BY h.name ASC"
     )->fetchAll();
+    if ($hubs !== []) {
+        $hubIds = array_column($hubs, 'id');
+        $placeholders = implode(',', array_fill(0, count($hubIds), '?'));
+        $endpointStmt = $pdo->prepare(
+            "SELECT hub_id,protocol,host,port FROM hub_endpoints
+             WHERE hub_id IN ($placeholders) ORDER BY hub_id,sort_order,id"
+        );
+        $endpointStmt->execute($hubIds);
+        $endpointsByHub = [];
+        foreach ($endpointStmt->fetchAll() as $endpoint) {
+            $endpointsByHub[(string) $endpoint['hub_id']][] = $endpoint;
+        }
+        foreach ($hubs as &$hub) {
+            $endpoints = $endpointsByHub[(string) $hub['id']] ?? [[
+                'protocol' => $hub['protocol'],
+                'host' => $hub['host'],
+                'port' => $hub['port'],
+            ]];
+            $protocols = array_values(array_unique(array_column($endpoints, 'protocol')));
+            $hub['protocols'] = implode(', ', $protocols);
+            $hub['endpoints'] = implode(' | ', array_map('hub_address', $endpoints));
+        }
+        unset($hub);
+    }
     $xml = build_hublist_xml($hubs);
     if ($format === 'bz2') {
         if (!function_exists('bzcompress')) {

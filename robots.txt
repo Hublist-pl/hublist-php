@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /admin.php
+Disallow: /account.php
+Disallow: /login.php
+Disallow: /register.php
+Disallow: /setup.php
+Disallow: /pinger_api.php
+Disallow: /visitor_ping.php
+
+Sitemap: https://hublist.pl/sitemap.php

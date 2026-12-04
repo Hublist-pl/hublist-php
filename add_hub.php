@@ -4,6 +4,7 @@ declare(strict_types=1);
 require __DIR__ . '/common.php';
 start_app_session();
 $pdo = db();
+$member = current_member();
 $message = '';
 $error = '';
 $ownerToken = null;
@@ -18,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && post_string($_POST, 'action') === '
         $hub = normalize_hub_input($_POST);
         $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
         $config = app_config();
-        $ipHash = hash_hmac('sha256', $ip, $config['db_password'] . $config['db_name']);
+        $ipHash = hash_hmac('sha256', $ip, app_secret());
         $limit = $pdo->prepare('SELECT COUNT(*) FROM submissions WHERE ip_hash = ? AND submitted_at > UTC_TIMESTAMP() - INTERVAL 1 HOUR');
         $limit->execute([$ipHash]);
         if ((int) $limit->fetchColumn() >= 3) {
@@ -31,13 +32,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && post_string($_POST, 'action') === '
             throw new InvalidArgumentException('Ten adres został już zgłoszony lub znajduje się na liście.');
         }
 
+        $countrySource = 'manual';
+        $countryIp = null;
+        if ($hub['country'] === null) {
+            try {
+                $location = hub_country_from_host($hub['host']);
+                $hub['country'] = $location['country'];
+                $countryIp = $location['ip'];
+                $countrySource = 'ip';
+            } catch (Throwable $exception) {
+                error_log('Hublist country lookup failed: ' . $exception->getMessage());
+                throw new InvalidArgumentException('Nie udało się ustalić kraju po IP huba. Spróbuj ponownie lub podaj kod kraju ręcznie.');
+            }
+        }
+
         $ownerToken = bin2hex(random_bytes(32));
         $pdo->beginTransaction();
-        $insert = $pdo->prepare('INSERT INTO hubs (name, protocol, host, port, country, country_source, description, software, website, status, owner_token_hash) VALUES (?, ?, ?, ?, ?, IF(? IS NULL,NULL,"manual"), ?, ?, ?, "pending", ?)');
+        $ownerUserId = $member !== null && $member['status'] === 'approved' ? (int) $member['id'] : null;
+        $insert = $pdo->prepare('INSERT INTO hubs (name, protocol, host, port, country, country_source, country_ip, description, software, website, submission_source, status, owner_token_hash, owner_user_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, "manual", "pending", ?, ?)');
         $insert->execute([
             $hub['name'], $hub['protocol'], $hub['host'], $hub['port'],
-            $hub['country'], $hub['country'], $hub['description'], $hub['software'], $hub['website'],
-            hash('sha256', $ownerToken),
+            $hub['country'], $countrySource, $countryIp, $hub['description'], $hub['software'], $hub['website'],
+            hash('sha256', $ownerToken), $ownerUserId,
         ]);
         $ownerHubId = (int) $pdo->lastInsertId();
         $_SESSION['owner_hub_tokens'][$ownerHubId] = $ownerToken;
@@ -69,7 +85,7 @@ page_start('Dodaj hub — zgłoszenie do Hublist.pl');
     <section class="hero home-hero">
         <span class="hero-kicker">Dołącz do polskiej hublisty</span>
         <h1>Zgłoś własny hub</h1>
-        <p>Dodaj publiczny hub Direct Connect do katalogu Hublist.pl. Zgłoszenie trafi do administratora i będzie widoczne na liście dopiero po weryfikacji.</p>
+        <p>Dodaj publiczny hub Direct Connect do katalogu Hublist.pl. Zgłoszenie trafi do administratora i będzie widoczne na liście dopiero po weryfikacji. Zalogowani użytkownicy mają hub przypisany do swojego konta.</p>
     </section>
     <section class="panel">
         <h2>Dane huba</h2>

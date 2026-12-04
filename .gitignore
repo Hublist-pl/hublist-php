@@ -1,7 +1,28 @@
 /config.php
-composer.phar
-/vendor/
+/error_log
+*.log
+*.dpapi
+*.pfx
+*.pem
+*.key
+*.sql
 
-# Commit your application's lock file https://getcomposer.org/doc/01-basic-usage.md#commit-your-composer-lock-file-to-version-control
-# You may choose to ignore a library lock file https://getcomposer.org/doc/01-basic-usage.md#lock-file
-# composer.lock
+# Public application downloads belong in reviewed releases, not this source tree.
+/desktop-pinger/
+/PanelDirectConnect*
+/WinVerliAdmin-WWW-*.zip
+/Hublist-CMS-*.zip
+/demo-hub-update.json
+/demo-client-update.json
+/installer-package/
+/build/
+/.venv/
+/.claude/
+/.vs/
+/.vscode/
+
+/uploads/**/*
+!/uploads/**/
+!/uploads/**/.htaccess
+/vendor/
+/composer.phar

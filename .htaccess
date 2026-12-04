@@ -1,7 +1,12 @@
 Options -Indexes
 RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP_HOST} ^(?:www\.)?hublist\.pl$ [NC]
+RewriteCond %{REQUEST_URI} !^/(?:hublist\.xml(?:\.bz2)?|feed\.php)$ [NC]
+RewriteRule ^ https://hublist.pl%{REQUEST_URI} [R=301,L]
 RewriteRule ^hublist\.xml$ feed.php?format=xml [QSA,L]
 RewriteRule ^hublist\.xml\.bz2$ feed.php?format=bz2 [QSA,L]
+RewriteRule ^PanelDirectConnect-Demo-Windows\.zip$ download_demo.php [QSA,L]
 
 <Files "config.php">
     Require all denied

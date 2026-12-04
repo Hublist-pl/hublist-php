@@ -47,7 +47,7 @@ if ($minUsers !== null && $maxUsers !== null && $minUsers > $maxUsers) {
     $minUsers = $maxUsers = null;
 }
 if ($minShareGb !== null && $maxShareGb !== null && $minShareGb > $maxShareGb) {
-    $filterError = 'Minimalny share nie może być większy od maksymalnego.';
+    $filterError = 'Minimalny rozmiar udostępnionych danych nie może być większy od maksymalnego.';
     $minShareGb = $maxShareGb = null;
 }
 $tlsOnly = is_string($_GET['tls'] ?? null) && $_GET['tls'] === '1';
@@ -144,7 +144,7 @@ page_start('Wyszukiwarka hubów Direct Connect');
     <section class="hero">
         <span class="hero-kicker">Katalog hubów Hublist.pl</span>
         <h1>Wyszukiwarka hubów</h1>
-        <p>Znajdź hub po adresie, użytkownikach, share, protokole, serwerze i dostępności.</p>
+        <p>Znajdź hub po adresie, liczbie użytkowników, rozmiarze udostępnionych danych, protokole, oprogramowaniu serwera i dostępności.</p>
     </section>
     <section class="panel">
         <h2>Filtry wyszukiwania</h2>
@@ -169,12 +169,12 @@ page_start('Wyszukiwarka hubów Direct Connect');
             <label class="field">Serwer / hubsoft<input name="server" maxlength="100" value="<?= e($serverFilter) ?>" placeholder="np. Verlihub, PtokaX"></label>
             <label class="field">Użytkownicy — minimum<input name="users_min" type="number" min="0" value="<?= e($minUsers === null ? '' : (string) $minUsers) ?>"></label>
             <label class="field">Użytkownicy — maksimum<input name="users_max" type="number" min="0" value="<?= e($maxUsers === null ? '' : (string) $maxUsers) ?>"></label>
-            <label class="field">Share — minimum (GiB)<input name="share_min" type="number" min="0" step="0.1" value="<?= e($minShareGb === null ? '' : (string) $minShareGb) ?>"></label>
-            <label class="field">Share — maksimum (GiB)<input name="share_max" type="number" min="0" step="0.1" value="<?= e($maxShareGb === null ? '' : (string) $maxShareGb) ?>"></label>
+            <label class="field">Rozmiar udostępnionych danych — minimum (GiB)<input name="share_min" type="number" min="0" step="0.1" value="<?= e($minShareGb === null ? '' : (string) $minShareGb) ?>"></label>
+            <label class="field">Rozmiar udostępnionych danych — maksimum (GiB)<input name="share_max" type="number" min="0" step="0.1" value="<?= e($maxShareGb === null ? '' : (string) $maxShareGb) ?>"></label>
             <label class="field">Sortowanie<select name="sort">
                 <option value="relevance" <?= $sort === 'relevance' ? 'selected' : '' ?>>Domyślne</option>
                 <option value="users" <?= $sort === 'users' ? 'selected' : '' ?>>Najwięcej użytkowników</option>
-                <option value="share" <?= $sort === 'share' ? 'selected' : '' ?>>Największy share</option>
+                <option value="share" <?= $sort === 'share' ? 'selected' : '' ?>>Największy rozmiar udostępnionych danych</option>
                 <option value="uptime" <?= $sort === 'uptime' ? 'selected' : '' ?>>Najwyższa dostępność (30 dni)</option>
                 <option value="ping" <?= $sort === 'ping' ? 'selected' : '' ?>>Najniższy ping</option>
                 <option value="last_ping" <?= $sort === 'last_ping' ? 'selected' : '' ?>>Ostatnio sprawdzane</option>
@@ -187,24 +187,37 @@ page_start('Wyszukiwarka hubów Direct Connect');
         <div class="table-wrap"><table>
             <thead><tr>
                 <th>Kraj / hub</th><th>Stan</th><th>Protokół</th><th>Adres i port</th><th>Ping</th>
-                <th>Użytkownicy / share</th><th>Dostępność 30 dni</th><th>Certyfikat</th><th>Serwer</th><th>Źródła</th>
+                <th>Użytkownicy / udostępnione dane</th><th>Dostępność 30 dni</th><th>Certyfikat</th><th>Serwer</th><th>Źródła</th>
             </tr></thead>
             <tbody>
             <?php foreach ($hubs as $hub):
                 $online = $hub['pinger_status'] === 'online';
+                $statusText = match ($hub['pinger_status']) {
+                    'online' => 'Działa',
+                    'offline' => 'Nie działa',
+                    default => ping_status_text($hub['pinger_status']),
+                };
+                $statusLabel = $hub['pinger_status'] === null
+                    ? 'Nie sprawdzono'
+                    : ($online ? 'Działa' : 'Nie działa');
                 $secure = in_array($hub['protocol'], ['ADCS', 'NMDCS'], true);
+                $displayName = hub_display_text($hub['name'], $hub['host']);
+                $displayDescription = hub_display_text($hub['description']);
+                $displaySoftware = hub_display_text($hub['software']);
+                $displayHubName = hub_display_text($hub['hub_name']);
                 ?>
                 <tr>
-                    <td><span class="hub-flag" title="<?= e($hub['country'] ?: 'Kraj nieustalony') ?>"><?= e(flag_emoji($hub['country'])) ?></span>
-                        <a class="hub-name" href="hub.php?id=<?= (int) $hub['id'] ?>"><?= e($hub['name']) ?></a>
-                        <small><?= e($hub['description']) ?></small></td>
-                    <td><span class="status-dot <?= $online ? 'is-online' : 'is-offline' ?>" aria-label="<?= $online ? 'Działa' : 'Nie działa' ?>" title="<?= e(ping_status_text($hub['pinger_status'])) ?>"></span><?= $online ? '<span class="ok">Działa</span>' : '<span class="bad">Nie działa</span>' ?>
-                        <small><?= e(ping_status_text($hub['pinger_status'])) ?></small></td>
-                    <td><span class="protocol-icon <?= e(protocol_badge_class($hub['protocol'])) ?>"><span aria-hidden="true"><?= in_array($hub['protocol'], ['ADCS', 'NMDCS'], true) ? '🔒' : '↔' ?></span><?= e($hub['protocol']) ?></span></td>
+                    <td><span class="hub-flag" title="<?= e($hub['country'] ?: 'Kraj nieustalony') ?>"><?= flag_image($hub['country']) ?></span>
+                        <a class="hub-name" href="hub.php?id=<?= (int) $hub['id'] ?>"><?= e($displayName) ?></a>
+                        <?php if ($displayDescription !== null): ?><small><?= e($displayDescription) ?></small><?php endif; ?></td>
+                    <td><span class="status-dot <?= $online ? 'is-online' : ($hub['pinger_status'] === null ? 'is-unchecked' : 'is-offline') ?>" aria-label="<?= e($statusLabel) ?>" title="<?= e($statusText) ?>"></span><?= $online ? '<span class="ok">Działa</span>' : ($hub['pinger_status'] === null ? 'Nie sprawdzono' : '<span class="bad">Nie działa</span>') ?>
+                        <?php if ($hub['last_ping_at'] !== null): ?>
+                            <small>Ostatni ping: <?= e(utc_datetime($hub['last_ping_at'])) ?></small>
+                        <?php endif; ?></td>
+                    <td><?= protocol_badge((string) $hub['protocol']) ?></td>
                     <td><a class="address" href="<?= e(hub_address($hub)) ?>"><?= e($hub['host']) ?></a><small>Port <?= (int) $hub['port'] ?></small></td>
                     <td><?= $hub['ping_ms'] === null ? '—' : (int) $hub['ping_ms'] . ' ms' ?>
-                        <small><?= e(utc_datetime($hub['last_ping_at'])) ?></small>
-                        <?php if ($hub['pinger_error']): ?><small title="<?= e($hub['pinger_error']) ?>"><?= e(substr((string) $hub['pinger_error'], 0, 90)) ?></small><?php endif; ?></td>
+                        <small><?= e(utc_datetime($hub['last_ping_at'])) ?></small></td>
                     <td><?= $hub['online_users'] === null ? '—' : number_format((int) $hub['online_users'], 0, ',', ' ') ?>
                         <small><?= e(pretty_bytes($hub['shared_bytes'] === null ? null : (int) $hub['shared_bytes'])) ?></small></td>
                     <td><?= $hub['uptime_30d'] === null ? '—' : number_format((float) $hub['uptime_30d'], 1, ',', ' ') . '%' ?></td>
@@ -212,7 +225,7 @@ page_start('Wyszukiwarka hubów Direct Connect');
                         <?php elseif ($hub['tls_cert_valid'] === null): ?>Nie sprawdzono
                         <?php elseif ((int) $hub['tls_cert_valid'] === 1): ?><span class="ok">Poprawny</span><small>do <?= e(utc_datetime($hub['tls_cert_expires'])) ?></small>
                         <?php else: ?><span class="bad">Nieprawidłowy</span><?php endif; ?></td>
-                    <td><?= e($hub['software'] ?: '—') ?><?php if ($hub['hub_name']): ?><small><?= e($hub['hub_name']) ?></small><?php endif; ?></td>
+                    <td><?= e($displaySoftware ?? '—') ?><?php if ($displayHubName !== null): ?><small><?= e($displayHubName) ?></small><?php endif; ?></td>
                     <td><?= e($hub['imported_sources'] ?: 'Lista własna') ?></td>
                 </tr>
             <?php endforeach; ?>
