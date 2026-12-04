@@ -1,0 +1,70 @@
+<section class="hero">
+    <h1>O serwisie Hublist.pl</h1>
+    <p>Hublist.pl to polski katalog Direct Connect rozwijany razem z zestawem narzędzi Panel Direct Connect: pingerem, klientem DC i oprogramowaniem testowego huba. Poniżej opisujemy funkcje, rozwiązane problemy, użyte technologie i testy, które pozostają do wykonania.</p>
+</section>
+<section class="panel">
+    <h2>Czym jest Hublist.pl?</h2>
+    <p>Hublista jest katalogiem adresów serwerów hubów Direct Connect. Klient DC może pobrać zatwierdzone wpisy jako <a href="hublist.xml">XML</a> lub <a href="hublist.xml.bz2">XML BZip2</a>. Administratorzy mogą zgłaszać huby, a publikacja w głównym katalogu następuje po moderacji. Hublist.pl nie jest klientem DC ani serwerem huba: nie przechowuje plików użytkowników i nie pośredniczy w ich transferach.</p>
+    <p>Oddzielny HublistGlobal zbiera dane z konfigurowanych, publicznych feedów. Dane globalne służą do przeglądania i pomiarów; nie są automatycznie zatwierdzane w katalogu Hublist.pl. Status online oznacza, że dany pomiar z konkretnego miejsca sieciowego się powiódł — nie gwarantuje dostępności z każdej sieci ani zgodności z wymaganiami każdego klienta.</p>
+</section>
+<section class="panel">
+    <h2>Serwis i programy</h2>
+    <ul>
+        <li><strong>Katalog WWW:</strong> zgłoszenia i moderacja hubów, publiczne feedy XML/BZip2, statystyki, API, artykuły oraz narzędzia administratora.</li>
+        <li><strong>Pinger:</strong> pomiary wykonywane przez stronę (cron) lub sparowaną aplikację Windows, z kolejką, harmonogramem i wynikami dla obsługiwanych endpointów Direct Connect.</li>
+        <li><strong>Klient pingerDC:</strong> wielohubowe sesje z osobnym czatem i listą użytkowników, wyszukiwanie, indeks udostępnionych plików, listy plików oraz kolejka transferów peer-to-peer.</li>
+        <li><strong>DcHubList:</strong> lokalnie uruchamiany silnik huba z panelem ustawień, zarządzaniem kontami i użytkownikami, skryptami Lua/Python, botem Trivia i diagnostyką. Bazuje na kodzie upstream PtokaX, którego autorstwo i licencja są zachowane.</li>
+        <li><strong>Instalator i Demo:</strong> instalator może przygotować wybrane moduły, XAMPP i lokalne reguły zapory. Demo ogranicza dostępny zestaw funkcji i służy do sprawdzania wbudowanego huba.</li>
+    </ul>
+</section>
+<section class="panel">
+    <h2>Rozwiązane problemy i ważne usprawnienia</h2>
+    <ul>
+        <li>Ujednolicono obsługę protokołów NMDC, NMDCS, ADC i ADCS w ustawieniach, pingerze, kliencie i regułach zapory. Domyślne porty TCP to NMDC 411, NMDCS 1411, ADC 1511 i ADCS 1512. To wartości początkowe, które administrator może zmienić; aktualne ustawienia nie są nadpisywane przez samą zmianę domyślnych wartości.</li>
+        <li>Naprawiono kodowanie bajtowego klucza NMDC w handshake'u P2P. Wcześniejsze traktowanie go jako UTF-8 mogło przerywać zestawianie transferu.</li>
+        <li>Poprawiono kilka ścieżek ADC/ADCS, w tym przekazywanie identyfikatora klienta, obsługę portów w komunikacji transferowej oraz pobieranie z wykorzystaniem połączenia zwrotnego.</li>
+        <li>Pinger Windows respektuje czas oczekiwania przekazany przez API, a obsługa certyfikatów TLS pozwala zweryfikować odcisk odebrany z rzeczywistego endpointu zamiast ufać wartości podanej wyłącznie w zgłoszeniu.</li>
+        <li>Klient DC otrzymał pasek narzędzi, karty hubów ze stanami połączenia, widok użytkowników i stale widoczną kolejkę transferów. AirDC++ był odniesieniem dla układu i zachowania; jego kod ani grafiki nie zostały skopiowane.</li>
+        <li>Integracja zapory Windows bierze pod uwagę porty faktycznie zapisane i włączone dla usług. Reguła zapory systemu Windows nie zastępuje jednak przekierowania portu na routerze.</li>
+    </ul>
+    <p>Prace nad protokołami, ruchem P2P, certyfikatami i siecią wymagają rozdzielania problemów aplikacji od konfiguracji huba, zapory, routera, NAT i dostawcy Internetu. Samo zalogowanie do huba nie potwierdza jeszcze poprawnego transferu plików.</p>
+</section>
+<section class="panel">
+    <h2>Technologie</h2>
+    <ul>
+        <li><strong>Serwis WWW:</strong> PHP 8.1+, MySQL 5.7+ lub MariaDB 10.3+, PDO MySQL i Apache (zalecany). Funkcje serwisu używają m.in. cURL, DOM, JSON, OpenSSL, BZip2, Fileinfo oraz Hash/Tiger dla obsługiwanych operacji ADC. Zadania cron wykonują okresowe pomiary i synchronizację źródeł.</li>
+        <li><strong>Aplikacja Windows:</strong> C# WinForms i .NET Framework 4.6.1 lub nowszy. Wbudowany silnik DcHubList bazuje na kodzie upstream PtokaX 0.5.3.0; komponent natywny jest budowany w C++ i wykorzystuje Lua 5.4. Aplikacja zawiera runtime CPython dla skryptów Python.</li>
+        <li><strong>Składniki dodatkowe:</strong> Microsoft Edge WebView2 do lokalnego podglądu PhpMyAdmin, BouncyCastle do wybranych operacji kryptograficznych, NLua/KeraLua do integracji Lua, SQLite do lokalnych danych historii logowania oraz zlib i biblioteki obsługujące protokoły i transfery.</li>
+        <li><strong>Licencje i dane:</strong> PtokaX jest objęty GPLv3, a używany zestaw danych GeoNames dla Trivia — CC BY 4.0. Dystrybucja musi zachować wymagane licencje i informacje o komponentach zewnętrznych. Szczegóły zależą od konkretnej paczki.</li>
+    </ul>
+    <p>Serwis WWW komunikuje się ze sparowanym Pingerem Windows przez API HTTPS. Transfery DC są realizowane bezpośrednio między klientami, a nie przez Hublist.pl. Zapora Windows, router/NAT, certyfikat i publiczny adres to odrębne elementy konfiguracji.</p>
+</section>
+<section class="panel">
+    <h2>Ostatnie odnotowane prace i testy</h2>
+    <p>Dziennik prac z 6 listopada 2026 r. opisuje m.in. ujednolicenie portów NMDC/NMDCS/ADC/ADCS, zmiany interfejsu klienta i rozwój obsługi protokołów. Zapisano w nim 217 asercji testu klienta DC i 502 asercje testu huba. Są to wyniki konkretnych testów automatycznych i symulowanych scenariuszy, nie certyfikat pełnej zgodności ani dowód wdrożenia na każdym komputerze.</p>
+    <p>W dzienniku odnotowano także rzeczywiste połączenie z hubem, ale próba pobrania dotyczyła pliku spoza zaindeksowanego share. Dlatego nie należy traktować tego jako potwierdzenia udanego transferu prawdziwego pliku. Wyniki testów i numery buildów można sprawdzić w <a href="articles.php?category=moduly-programu">artykułach o Panel Direct Connect</a> oraz w dzienniku dołączonym do projektu.</p>
+</section>
+<section class="panel">
+    <h2>Co pozostało do sprawdzenia</h2>
+    <ol>
+        <li>Wykonać kompletny test z dwoma rzeczywistymi klientami: pobranie z zaindeksowanego share, listy plików, weryfikacja TTH oraz sprawdzenie kolejki, anulowania i wznowienia w obsługiwanych scenariuszach.</li>
+        <li>Sprawdzić połączenia z różnych łączy internetowych: tryb aktywny i pasywny, połączenia zwrotne, router/NAT oraz przekierowanie portów P2P. Test lokalny nie potwierdza osiągalności z Internetu.</li>
+        <li>Zweryfikować równoczesne sesje z wieloma rzeczywistymi hubami i klientami oraz macierz czterech protokołów z portami domyślnymi i zmienionymi.</li>
+        <li>Sprawdzić aktualizację pełnej aplikacji i Demo, zachowanie danych użytkownika, konfiguracji huba, certyfikatów i reguł zapory oraz zawartość gotowych paczek instalacyjnych.</li>
+        <li>Uruchomić lint PHP i testy serwisu na środowisku z wymaganymi rozszerzeniami, bazą MySQL/MariaDB i cronem. W dzienniku prac odnotowano, że lokalnie brakowało PHP CLI, więc część walidacji PHP nie została wykonana.</li>
+    </ol>
+    <p>Projekt i wbudowany hub wymagają dalszych testów w rzeczywistych warunkach; opis funkcji nie jest niezależnym audytem bezpieczeństwa, testem obciążeniowym ani gwarancją dostępności. Przy udostępnianiu huba w Internecie należy sprawdzić logi, kopie zapasowe, uprawnienia, zaporę i router.</p>
+</section>
+<section class="panel">
+    <h2>Artykuły o serwisie i programie</h2>
+    <p>Rozszerzone opisy poszczególnych obszarów są dostępne w <a href="article.php?slug=panel-program-historia">historii prac i funkcji</a>, artykule o <a href="article.php?slug=panel-program-technologie">architekturze i technologiach</a> oraz zestawieniu <a href="article.php?slug=panel-program-status">statusu, testów i dalszych prac</a>.</p>
+</section>
+<section class="panel">
+    <h2>Dodawanie i używanie listy</h2>
+    <ol>
+        <li>Wybierz klienta DC w <a href="download.php?category=client">Pobieralni</a> i zainstaluj go ze strony projektu.</li>
+        <li>Dodaj w kliencie adres listy <a href="hublist.xml">XML</a> lub <a href="hublist.xml.bz2">XML BZip2</a>.</li>
+        <li>Wybierz hub i połącz się jego adresem, przestrzegając zasad danej społeczności.</li>
+    </ol>
+    <p>Administratorzy hubów mogą wysłać <a href="add_hub.php">zgłoszenie huba</a>. Wpis pojawi się w katalogu po moderacji.</p>
+</section>
