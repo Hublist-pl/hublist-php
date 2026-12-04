@@ -1,0 +1,81 @@
+Third-party software icons
+
+ptokax.ico
+- Project: PtokaX
+- Source: https://github.com/HiT-Hi-FiT-Hai/PtokaX/tree/f7affe8565d2bd58f652a8811cf0b3c084f9bb7f/ico
+- Original file: Spider-64x64x32.ico
+- License: GNU GPL version 3; see GPL-3.0.txt
+
+luadch.ico
+- Project: Luadch
+- Source: https://github.com/luadch/luadch/tree/f048b4b330b3bc708d9163d4f03b7fec229f6655/res
+- Original file: luadch.ico
+- License: GNU GPL version 3; see GPL-3.0.txt
+
+Original Hublist.pl software identifiers
+
+The following SVG icons are original Hublist.pl monogram illustrations. They are
+not the projects' official logos and do not contain copied SourceForge or
+third-party artwork:
+- adchub.svg
+- admihub.svg
+- adchpp.svg
+- blackdc.svg
+- dcgalaxy.svg
+- dcphantom.svg
+- dchpro.svg
+- dchubjava.svg
+- directconnecthub.svg
+- devdchub.svg
+- digitalhub.svg
+- dotnethub.svg
+- dshub.svg
+- godcpp.svg
+- hexhub.svg
+- lathack.svg
+- luadch-ng.svg
+- naafhub.svg
+- nitrohub.svg
+- odch.svg
+- opendchub.svg
+- phpdchub.svg
+- pydchub.svg
+- rdc.svg
+- sbsoft.svg
+- sdch.svg
+- tamilhub.svg
+- undergrounddc.svg
+- uhub.svg
+- verlihub.svg
+- vhub.svg
+- xhub.svg
+- xshub.svg
+- yabba.svg
+- yadch.svg
+- yhub.svg
+- ynhub.svg
+- zpoc.svg
+- zefirhub.svg
+
+Project names are used only to identify the reported hub software. The matching
+names were cross-checked against the projects listed on dc-portal.prv.pl and
+SourceForge; no project artwork was copied from those sites.
+
+Direct Connect client icons
+
+The following Softpedia listing icons are stored in assets/dc-client-icons/.
+The user confirmed that reuse on Hublist.pl is authorized:
+- dcplusplus.png — DC++; https://windows-cdn.softpedia.com/screenshots/ico/DC-plus-plus.png
+- strongdc.gif — StrongDC++; https://windows-cdn.softpedia.com/screenshots/ico/StrongDC.gif
+- mcdcpp.gif — McDC++; https://windows-cdn.softpedia.com/screenshots/ico/McDCplusplus.gif
+- ldcpp.gif — LDC++; https://windows-cdn.softpedia.com/screenshots/ico/LDC-plus-plus.gif
+- eiskaltdcpp.gif — EiskaltDC++; https://windows-cdn.softpedia.com/screenshots/ico/EiskaltDC-plus-plus.gif
+- airdc.png — AirDC++; https://windows-cdn.softpedia.com/screenshots/ico/AirDC.png
+- apexdc.gif — ApexDC++; https://windows-cdn.softpedia.com/screenshots/ico/ApexDC.gif
+- odc.gif — Opera's DC++; https://windows-cdn.softpedia.com/screenshots/ico/Operas-DC-oDC.gif
+- shareaza.gif — Shareaza; https://windows-cdn.softpedia.com/screenshots/ico/Shareaza.gif
+- czdc.gif — CzDC; https://windows-cdn.softpedia.com/screenshots/ico/CZDC.gif
+- flylinkdc.gif — FlylinkDC++; https://windows-cdn.softpedia.com/screenshots/ico/FlylinkDC.gif
+- jucy.gif — Jucy; https://windows-cdn.softpedia.com/screenshots/ico/Jucy.gif
+
+Software names and marks remain the property of their respective owners.

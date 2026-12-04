@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#475569"/>
+  <path d="M0 49 49 0h15v15L15 64H0z" fill="#fff" opacity=".1"/>
+  <path d="M45 15h5v5h-5zM53 15h5v5h-5zM45 23h5v5h-5z" fill="#fff" opacity=".75"/>
+  <text x="32" y="41" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="19" font-weight="700">DP</text>
+</svg>
